@@ -33,6 +33,13 @@ for (; end < confirmSrc.length; end++) {
 }
 const TX = vm.runInNewContext("(" + confirmSrc.slice(i, end + 1) + ")");
 
+// Month names as the website shows dates: Intl for fr/en/ar (same locales as js/app.js), SO_MONTHS for Somali.
+const appSrc = fs.readFileSync(path.join(webRoot, "js/app.js"), "utf8");
+const SO_MONTHS = vm.runInNewContext(appSrc.match(/const SO_MONTHS = (\[[^\]]+\])/)[1]);
+const INTL_LOCALE = { fr: "fr-FR", en: "en-GB", ar: "ar-DJ-u-nu-latn" };
+const months = lang => lang === "so" ? SO_MONTHS
+  : Array.from({ length: 12 }, (_, m) => new Intl.DateTimeFormat(INTL_LOCALE[lang], { month: "long" }).format(new Date(Date.UTC(2026, m, 15))));
+
 const LANGS = { fr: "values", en: "values-en", ar: "values-ar", so: "values-so" };
 // Keys the app never shows (web-only features).
 const SKIP = new Set(["_dir", "demoBanner", "adminDashboard"]);
@@ -69,6 +76,10 @@ for (const [lang, dir] of Object.entries(LANGS)) {
   for (const [slug, name] of Object.entries(PR_CITY_NAMES[lang])) lines.push(entry("city_" + resName(slug), name));
   lines.push("", "    <!-- email link page (js/confirm.js) -->");
   for (const [k, v] of Object.entries(TX[lang])) lines.push(entry("cf_" + k, v));
+  lines.push("", "    <!-- month names used in dates (Intl on the website; SO_MONTHS for Somali) -->");
+  lines.push(`    <string-array name="months">`);
+  for (const m of months(lang)) lines.push(`        <item>${androidText(m)}</item>`);
+  lines.push("    </string-array>");
   if (lang === "fr") {
     lines.push("", "    <!-- popular searches (PR_POPULAR): same words in every language, as on the website -->");
     lines.push(`    <string-array name="popular_searches" translatable="false">`);

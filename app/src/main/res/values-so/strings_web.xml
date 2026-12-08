@@ -288,4 +288,20 @@
     <string name="cf_offline">Lama xiriiri karo</string>
     <string name="cf_offlineP">Hubi internetkaaga, kadibna dib u rar bogga.</string>
     <string name="cf_error">Khalad ayaa dhacay. Isku day mar kale.</string>
+
+    <!-- month names used in dates (Intl on the website; SO_MONTHS for Somali) -->
+    <string-array name="months">
+        <item>Janaayo</item>
+        <item>Febraayo</item>
+        <item>Maarso</item>
+        <item>Abriil</item>
+        <item>Maajo</item>
+        <item>Juun</item>
+        <item>Luuliyo</item>
+        <item>Ogost</item>
+        <item>Sebtembar</item>
+        <item>Oktoobar</item>
+        <item>Nofembar</item>
+        <item>Desembar</item>
+    </string-array>
 </resources>

@@ -288,4 +288,20 @@
     <string name="cf_offline">Can\'t connect</string>
     <string name="cf_offlineP">Check your internet connection, then reload the page.</string>
     <string name="cf_error">Something went wrong. Try again.</string>
+
+    <!-- month names used in dates (Intl on the website; SO_MONTHS for Somali) -->
+    <string-array name="months">
+        <item>January</item>
+        <item>February</item>
+        <item>March</item>
+        <item>April</item>
+        <item>May</item>
+        <item>June</item>
+        <item>July</item>
+        <item>August</item>
+        <item>September</item>
+        <item>October</item>
+        <item>November</item>
+        <item>December</item>
+    </string-array>
 </resources>

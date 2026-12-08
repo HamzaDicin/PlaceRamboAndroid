@@ -289,6 +289,22 @@
     <string name="cf_offlineP">Vérifiez votre connexion Internet puis rechargez la page.</string>
     <string name="cf_error">Une erreur est survenue. Réessayez.</string>
 
+    <!-- month names used in dates (Intl on the website; SO_MONTHS for Somali) -->
+    <string-array name="months">
+        <item>janvier</item>
+        <item>février</item>
+        <item>mars</item>
+        <item>avril</item>
+        <item>mai</item>
+        <item>juin</item>
+        <item>juillet</item>
+        <item>août</item>
+        <item>septembre</item>
+        <item>octobre</item>
+        <item>novembre</item>
+        <item>décembre</item>
+    </string-array>
+
     <!-- popular searches (PR_POPULAR): same words in every language, as on the website -->
     <string-array name="popular_searches" translatable="false">
         <item>Land Cruiser</item>

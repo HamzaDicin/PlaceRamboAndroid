@@ -4,4 +4,12 @@
     <string name="about">About</string>
     <string name="app_version">Version %1$s</string>
     <string name="privacy_policy">Privacy policy</string>
+    <string name="retry">Try again</string>
+    <string name="verified">Verified</string>
+    <string name="photo_position">Photo %1$s of %2$s</string>
+    <string name="offline_banner">No internet connection. The ads shown may be out of date.</string>
+    <string name="fav_add">Save</string>
+    <string name="fav_remove">Remove from saved</string>
+    <string name="clear_search">Clear</string>
+    <string name="open_photo">Enlarge photo</string>
 </resources>

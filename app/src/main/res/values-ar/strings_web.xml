@@ -288,4 +288,20 @@
     <string name="cf_offline">تعذّر الاتصال</string>
     <string name="cf_offlineP">تحقق من اتصالك بالإنترنت ثم أعد تحميل الصفحة.</string>
     <string name="cf_error">حدث خطأ. حاول مرة أخرى.</string>
+
+    <!-- month names used in dates (Intl on the website; SO_MONTHS for Somali) -->
+    <string-array name="months">
+        <item>يناير</item>
+        <item>فبراير</item>
+        <item>مارس</item>
+        <item>أبريل</item>
+        <item>مايو</item>
+        <item>يونيو</item>
+        <item>يوليو</item>
+        <item>أغسطس</item>
+        <item>سبتمبر</item>
+        <item>أكتوبر</item>
+        <item>نوفمبر</item>
+        <item>ديسمبر</item>
+    </string-array>
 </resources>

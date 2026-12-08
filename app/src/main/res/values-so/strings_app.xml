@@ -4,4 +4,12 @@
     <string name="about">Ku saabsan</string>
     <string name="app_version">Nooca %1$s</string>
     <string name="privacy_policy">Siyaasadda xogta gaarka ah</string>
+    <string name="retry">Isku day mar kale</string>
+    <string name="verified">La xaqiijiyay</string>
+    <string name="photo_position">Sawirka %1$s ee %2$s</string>
+    <string name="offline_banner">Internet ma jiro. Xayeysiisyada la tusay waxaa laga yaabaa inaysan cusbayn.</string>
+    <string name="fav_add">Kaydi</string>
+    <string name="fav_remove">Ka saar kaydka</string>
+    <string name="clear_search">Tirtir</string>
+    <string name="open_photo">Weyneey sawirka</string>
 </resources>

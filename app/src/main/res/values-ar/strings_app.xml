@@ -4,4 +4,12 @@
     <string name="about">حول التطبيق</string>
     <string name="app_version">الإصدار %1$s</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
+    <string name="retry">أعد المحاولة</string>
+    <string name="verified">موثّق</string>
+    <string name="photo_position">الصورة %1$s من %2$s</string>
+    <string name="offline_banner">لا يوجد اتصال بالإنترنت. قد لا تكون الإعلانات المعروضة محدّثة.</string>
+    <string name="fav_add">أضف إلى المفضلة</string>
+    <string name="fav_remove">إزالة من المفضلة</string>
+    <string name="clear_search">مسح</string>
+    <string name="open_photo">تكبير الصورة</string>
 </resources>
