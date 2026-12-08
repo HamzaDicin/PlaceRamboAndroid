@@ -93,9 +93,7 @@ minSdk 24, targetSdk 35 (current Google Play requirement for new apps; I will re
    **public** and empty. You asked for a new private `ThegreatHamza/PlaceRambo-Android`.
 8. **Network**: done. This session now runs on a personal "PlaceRambo" environment that allows the Supabase project,
    both website domains and `dl.google.com` (Android SDK).
-9. **The Supabase project is paused** (status `INACTIVE` on 8 Dec 2026). The live website cannot load ads either, and I
-   cannot check the schema or test against it. It has to be restored (Dashboard → project → "Restore project").
-   Restoring changes no data, but it is your call: I won't do it unless you tell me to.
+9. **The Supabase project was paused** (status `INACTIVE` on 8 Dec 2026); restored on 8 Dec 2026 at your request.
 
 ## 6. Phases
 
