@@ -14,19 +14,21 @@ All 5 phases are done and CI is green. The app has:
 ## Where the app differs from the website (on purpose)
 - Views are counted once per ad per session, as on the website. Search loads 20 ads at a time (the website loads 60).
 - Edit, pause and resume, choosing the main photo, the camera, the ban message and the city in the profile are app-only.
-- Deleting an ad also tries to delete its photos. This only works once migration 005 is applied.
+- Deleting an ad also deletes its photos (needs migration 005, applied).
+- Profile → "Delete my account" removes the account, its ads, their photos and its saved ads (migration 006).
+- After an edit, the app says "sent for review" when the ad is now waiting for approval (migration 004).
 - Guest upgrade: the app sends a confirmation email first, then asks for a password.
 - After posting, the app opens the new ad with a "published" or "under review" message, as the website does.
   There is no separate result screen.
 
-## Proposed database changes (none applied)
+## Database changes (004, 005 and 006 applied on 2026-12-08, with your approval)
 Each file in `docs/migrations-proposed/` explains why it is needed, what it changes, and how to roll it back.
 
-| File | Why |
-|---|---|
-| `004_owner_edit_rereview.sql` | An owner edit keeps the "approved" status, so approved ads can be changed without review |
-| `005_storage_select_own_images.sql` | Photos can't be deleted by anyone, because storage has no SELECT policy (found by the live test) |
-| `006_delete_my_account.sql` | Google Play requires account deletion. The app needs this function before it can offer the button |
+| File | Why | Status |
+|---|---|---|
+| `004_owner_edit_rereview.sql` | An owner edit keeps the "approved" status, so approved ads can be changed without review | applied 2026-12-08 |
+| `005_storage_select_own_images.sql` | Photos can't be deleted by anyone, because storage has no SELECT policy (found by the live test) | applied 2026-12-08 |
+| `006_delete_my_account.sql` | Google Play requires account deletion. The app needs this function before it can offer the button | applied 2026-12-08 |
 
 ## Manual steps for you
 1. Supabase: anonymous sign-ins are already ON (the live test used them). Add the redirect URL
@@ -37,7 +39,7 @@ Each file in `docs/migrations-proposed/` explains why it is needed, what it chan
 5. Google Play Console:
    - Data safety form, content rating, target audience, category Shopping.
    - Store listing in French and English, screenshots, 512 px icon, 1024×500 feature graphic.
-   - The account-deletion link or button (needs 006, or a support e-mail page).
+   - Account deletion: the in-app button exists (Profile → Delete my account). Play also asks for a web link or e-mail.
 6. Optional: serve `/.well-known/assetlinks.json` on the website, so email links open the app.
 
 ## Not done in v1

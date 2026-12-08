@@ -33,10 +33,11 @@ It never touches other users' data.
 
 ### Last run: 2026-12-08
 
-Every step passed, with one exception: **photos are not deleted**. Storage needs a SELECT policy to delete files,
-and the bucket has none. See `migrations-proposed/005_storage_select_own_images.sql`.
+Every step passed after migrations 004, 005 and 006 were applied: the removed photo is gone from storage, and at the end
+the test deletes its ads, its photos and its own guest user (`delete_my_account()`). A read-only SQL check afterwards
+found no test user, ad or photo left.
 
-The two runs left the following in the project. Remove them by hand in the Supabase dashboard:
+The two earlier runs (before 005 and 006) left the following in the project. Remove them by hand in the Supabase dashboard:
 
 - Storage → `listing-images`, the folders `195ecd01-7fc4-4101-a966-d6fae6535ab5/` and `55728867-865d-4695-b900-5d5d71f856bf/`
   (4 test photos).

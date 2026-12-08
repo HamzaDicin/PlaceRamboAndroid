@@ -29,7 +29,7 @@ de façon chiffrée (HTTPS). Elles ne sont ni vendues ni partagées à des fins 
 
 ## Vos droits
 - Vous pouvez modifier ou supprimer vos annonces à tout moment depuis « Mon compte ».
-- Pour supprimer votre compte et vos données, écrivez à **[adresse e-mail de contact]**.
+- Vous pouvez supprimer votre compte dans l'application : Mon compte → Profil → « Supprimer mon compte ». Votre compte, vos annonces, leurs photos et vos favoris sont supprimés définitivement. Vous pouvez aussi écrire à **[adresse e-mail de contact]**.
 
 ## Contact
 [adresse e-mail de contact]

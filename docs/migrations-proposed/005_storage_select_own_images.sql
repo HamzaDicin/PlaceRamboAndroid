@@ -1,5 +1,5 @@
 -- =====================================================================
--- PROPOSAL ONLY. NOT APPLIED. Needs the owner's approval before it is run.
+-- APPLIED on 2026-12-08 with the owner's approval.
 -- Target: the website's Supabase project (same database as placerambo.vercel.app).
 --
 -- Why: deleting files through the Storage API needs a SELECT policy as well as a

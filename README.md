@@ -15,7 +15,7 @@ It is available in French (default), English, Arabic (right to left) and Somali,
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised and how it maps to the website,
 [docs/STATUS.md](docs/STATUS.md) for what is done, the manual steps and the open questions,
 [docs/TESTING.md](docs/TESTING.md) for the tests (including the live backend test), and
-[docs/migrations-proposed/](docs/migrations-proposed) for database changes waiting for approval (none applied).
+[docs/migrations-proposed/](docs/migrations-proposed) for database changes (004, 005 and 006 applied on 2026-12-08 with the owner's approval).
 
 ## Install a test build on your phone (no Android Studio needed)
 
@@ -98,8 +98,8 @@ The app does not change the database. In the Supabase dashboard (project PlaceRa
   (or `privacy.url` in `local.properties`) and the app shows the link in Settings.
 - Data safety form: the app collects **email address, name, phone number and photos** (provided by the user,
   linked to their account, for app functionality; ads and photos are public). Data is sent over HTTPS. Users can
-  delete their ads; account deletion currently goes through support (no delete-account button in v1).
-- Account deletion: Google Play requires a way to request account deletion (in-app or a web link). The in-app
-  button needs `docs/migrations-proposed/006_delete_my_account.sql`; until then, a web page or support e-mail.
+  delete their ads and their account in the app.
+- Account deletion: Google Play requires a way to request account deletion (in-app or a web link). The app has
+  the button (Profile → Delete my account). Play also asks for a web link or e-mail for people without the app.
 - Content rating questionnaire, target audience, app category (Shopping), store listing in French and English,
   screenshots, 512×512 icon and 1024×500 feature graphic.
