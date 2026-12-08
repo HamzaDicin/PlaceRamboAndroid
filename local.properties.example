@@ -7,3 +7,7 @@ sdk.dir=/path/to/Android/sdk
 # NEVER put the service-role / secret key here or anywhere in the app.
 supabase.url=https://malgrlctdhqksaineooq.supabase.co
 supabase.publishableKey=sb_publishable_xyGgznUoSkdZrCI9dz-aIA_hnZDXzIj
+
+# Public address of the privacy policy (Google Play needs one). Leave empty to hide the link.
+# A draft is in docs/PRIVACY_POLICY.md.
+privacy.url=

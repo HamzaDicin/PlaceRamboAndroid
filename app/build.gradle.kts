@@ -18,6 +18,8 @@ fun config(prop: String, env: String): String =
 
 val supabaseUrl = config("supabase.url", "SUPABASE_URL")
 val supabaseKey = config("supabase.publishableKey", "SUPABASE_PUBLISHABLE_KEY")
+// Public URL of the privacy policy (required by Google Play). Empty = the link is hidden in Settings.
+val privacyUrl = config("privacy.url", "PRIVACY_POLICY_URL")
 
 // Release signing: only from environment variables (GitHub Secrets) or local keystore.properties.
 val keystoreProps = Properties().apply {
@@ -43,6 +45,7 @@ android {
         buildConfigField("String", "SUPABASE_URL", "\"$supabaseUrl\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"$supabaseKey\"")
         buildConfigField("String", "WEBSITE_URL", "\"https://placerambo.vercel.app\"")
+        buildConfigField("String", "PRIVACY_POLICY_URL", "\"$privacyUrl\"")
     }
 
     androidResources {
@@ -84,6 +87,8 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
         unitTests.isReturnDefaultValues = true
+        // The live backend test (LiveBackendTest) runs only when PR_LIVE=1 is set for this build.
+        unitTests.all { test -> System.getenv("PR_LIVE")?.let { test.environment("PR_LIVE", it) } }
     }
 
     lint {

@@ -66,6 +66,10 @@ fun SettingsScreen(onBack: () -> Unit) {
                 style = MaterialTheme.typography.bodyMedium,
             )
             LinkRow(stringResource(R.string.footerHow)) { uri.openUri(AppConfig.WEBSITE_URL) }
+            // Shown once the policy is published (privacy.url in local.properties / PRIVACY_POLICY_URL in CI).
+            if (BuildConfig.PRIVACY_POLICY_URL.isNotBlank()) {
+                LinkRow(stringResource(R.string.privacy_policy)) { uri.openUri(BuildConfig.PRIVACY_POLICY_URL) }
+            }
             Text(
                 stringResource(R.string.app_version, Format.ltr(BuildConfig.VERSION_NAME)), // version stays left-to-right in Arabic
                 Modifier.padding(16.dp),

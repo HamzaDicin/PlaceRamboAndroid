@@ -18,6 +18,7 @@ jobs:
       # Public values (the website ships them too). Override with repository variables if the project changes.
       SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://malgrlctdhqksaineooq.supabase.co' }}
       SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_xyGgznUoSkdZrCI9dz-aIA_hnZDXzIj' }}
+      PRIVACY_POLICY_URL: ${{ vars.PRIVACY_POLICY_URL }}
       VERSION_CODE: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7

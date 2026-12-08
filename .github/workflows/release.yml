@@ -15,6 +15,7 @@ jobs:
     env:
       SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://malgrlctdhqksaineooq.supabase.co' }}
       SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_xyGgznUoSkdZrCI9dz-aIA_hnZDXzIj' }}
+      PRIVACY_POLICY_URL: ${{ vars.PRIVACY_POLICY_URL }}
       VERSION_CODE: ${{ github.run_number }}
       SIGNING_STORE_FILE: ${{ github.workspace }}/release.jks
       SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
