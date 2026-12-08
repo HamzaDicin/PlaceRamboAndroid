@@ -152,6 +152,15 @@ class AuthRepository @Inject constructor(private val supabase: SupabaseClient) {
         reload()
     }
 
+    /**
+     * Deletes the signed-in user for good (delete_my_account(), migration 006). The database removes the
+     * profile, ads and favorites with it; the caller deletes the photos first. Then the session is forgotten.
+     */
+    suspend fun deleteAccount() = call {
+        supabase.postgrest.rpc("delete_my_account")
+        supabase.auth.clearSession()
+    }
+
     /** current_user_banned(), checked before posting. */
     suspend fun isBanned(): Boolean = call {
         supabase.postgrest.rpc("current_user_banned").data.trim() == "true"

@@ -44,9 +44,18 @@ data class UpgradeForm(
     val error: UiText? = null,
 )
 
-/** Profile (name, phone, city), change password, and the guest upgrade. */
+data class DeleteAccountState(val busy: Boolean = false, val error: UiText? = null, val done: Boolean = false)
+
+/** Profile (name, phone, city), change password, the guest upgrade, and account deletion. */
 @HiltViewModel
-class ProfileViewModel @Inject constructor(private val auth: AuthRepository) : ViewModel() {
+class ProfileViewModel @Inject constructor(
+    private val auth: AuthRepository,
+    private val listings: com.placerambo.app.data.repo.ListingRepository,
+    private val posts: com.placerambo.app.data.repo.PostRepository,
+) : ViewModel() {
+    private val _deleting = MutableStateFlow(DeleteAccountState())
+    val deleting: StateFlow<DeleteAccountState> = _deleting.asStateFlow()
+
     val authState: StateFlow<AuthState> = auth.state
 
     private val _profile = MutableStateFlow(fromUser())
@@ -137,5 +146,23 @@ class ProfileViewModel @Inject constructor(private val auth: AuthRepository) : V
     /** After confirming the email on the website, the guest comes back: read the account again. */
     fun refreshAccount() {
         viewModelScope.launch { runCatching { auth.refreshSession() } }
+    }
+
+    /** Photos first (storage does not cascade), then the account; ads and favorites go with it. */
+    fun deleteAccount() {
+        val user = auth.currentUser ?: return
+        if (_deleting.value.busy) return
+        _deleting.value = DeleteAccountState(busy = true)
+        viewModelScope.launch {
+            try {
+                val photos = listings.mine(user.id).flatMap { it.images }
+                posts.deletePhotos(user.id, photos)
+                auth.deleteAccount()
+                _deleting.value = DeleteAccountState(done = true)
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                _deleting.value = DeleteAccountState(error = UiText.Res(com.placerambo.app.R.string.error))
+            }
+        }
     }
 }

@@ -31,4 +31,8 @@
     <string name="editTitle">Wax ka beddel xayeysiiska</string>
     <string name="makeMain">Ka dhig sawirka ugu weyn</string>
     <string name="stepOf">Tallaabada %1$d ee %2$d: %3$s</string>
+    <string name="deleteAccount">Tirtir akoonkayga</string>
+    <string name="deleteAccountText">Akoonkaaga, xayeysiisyadaada, sawiradooda iyo kaydkaaga waa la tirtiri doonaa si joogto ah.</string>
+    <string name="deleteAccountConfirm">Ma tirtiraysaa akoonkaaga iyo dhammaan xayeysiisyadaada si joogto ah? Tan dib looma celin karo.</string>
+    <string name="accountDeleted">Akoonkaaga waa la tirtiray.</string>
 </resources>

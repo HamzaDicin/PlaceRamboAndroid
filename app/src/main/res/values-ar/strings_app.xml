@@ -31,4 +31,8 @@
     <string name="editTitle">تعديل الإعلان</string>
     <string name="makeMain">اجعلها الصورة الرئيسية</string>
     <string name="stepOf">الخطوة %1$d من %2$d: %3$s</string>
+    <string name="deleteAccount">حذف حسابي</string>
+    <string name="deleteAccountText">سيتم حذف حسابك وإعلاناتك وصورها ومفضلتك نهائيًا.</string>
+    <string name="deleteAccountConfirm">حذف حسابك وجميع إعلاناتك نهائيًا؟ لا يمكن التراجع عن ذلك.</string>
+    <string name="accountDeleted">تم حذف حسابك.</string>
 </resources>

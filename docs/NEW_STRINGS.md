@@ -40,3 +40,12 @@ The website has no wording for these. They are in `app/src/main/res/values*/stri
 | `editTitle` | Modifier l'annonce | Edit ad | تعديل الإعلان | Wax ka beddel xayeysiiska |
 | `makeMain` | Mettre en photo principale | Make main photo | اجعلها الصورة الرئيسية | Ka dhig sawirka ugu weyn |
 | `stepOf` | Étape %1$d sur %2$d : %3$s | Step %1$d of %2$d: %3$s | الخطوة %1$d من %2$d: %3$s | Tallaabada %1$d ee %2$d: %3$s |
+
+## Account deletion
+
+| Key | fr | en | ar | so |
+|---|---|---|---|---|
+| `deleteAccount` | Supprimer mon compte | Delete my account | حذف حسابي | Tirtir akoonkayga |
+| `deleteAccountText` | Votre compte, vos annonces, leurs photos et vos favoris seront supprimés définitivement. | Your account, your ads, their photos and your saved ads will be deleted for good. | سيتم حذف حسابك وإعلاناتك وصورها ومفضلتك نهائيًا. | Akoonkaaga, xayeysiisyadaada, sawiradooda iyo kaydkaaga waa la tirtiri doonaa si joogto ah. |
+| `deleteAccountConfirm` | Supprimer définitivement votre compte et toutes vos annonces ? Cette action est irréversible. | Delete your account and all your ads for good? This cannot be undone. | حذف حسابك وجميع إعلاناتك نهائيًا؟ لا يمكن التراجع عن ذلك. | Ma tirtiraysaa akoonkaaga iyo dhammaan xayeysiisyadaada si joogto ah? Tan dib looma celin karo. |
+| `accountDeleted` | Votre compte a été supprimé. | Your account has been deleted. | تم حذف حسابك. | Akoonkaaga waa la tirtiray. |

@@ -32,4 +32,8 @@
     <string name="editTitle">Modifier l\'annonce</string>
     <string name="makeMain">Mettre en photo principale</string>
     <string name="stepOf">Étape %1$d sur %2$d : %3$s</string>
+    <string name="deleteAccount">Supprimer mon compte</string>
+    <string name="deleteAccountText">Votre compte, vos annonces, leurs photos et vos favoris seront supprimés définitivement.</string>
+    <string name="deleteAccountConfirm">Supprimer définitivement votre compte et toutes vos annonces ? Cette action est irréversible.</string>
+    <string name="accountDeleted">Votre compte a été supprimé.</string>
 </resources>

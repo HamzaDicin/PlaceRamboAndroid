@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
@@ -51,6 +52,12 @@ fun ProfileDestination(vm: ProfileViewModel = hiltViewModel()) {
     val profile by vm.profile.collectAsStateWithLifecycle()
     val password by vm.password.collectAsStateWithLifecycle()
     val upgrade by vm.upgrade.collectAsStateWithLifecycle()
+    val deleting by vm.deleting.collectAsStateWithLifecycle()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val deletedText = stringResource(R.string.accountDeleted)
+    androidx.compose.runtime.LaunchedEffect(deleting.done) {
+        if (deleting.done) android.widget.Toast.makeText(context, deletedText, android.widget.Toast.LENGTH_LONG).show()
+    }
     // A guest who confirmed their email in the browser comes back here: read the account again.
     LifecycleResumeEffect(user.pendingEmail) {
         if (user.isGuest && user.pendingEmail != null) vm.refreshAccount()
@@ -61,6 +68,7 @@ fun ProfileDestination(vm: ProfileViewModel = hiltViewModel()) {
         onName = vm::setName, onPhone = vm::setPhone, onCity = vm::setCity, onSave = vm::saveProfile,
         onNewPassword = vm::setNewPassword, onConfirm = vm::setConfirm, onSavePassword = vm::savePassword,
         onUpgradeEmail = vm::setUpgradeEmail, onSendUpgrade = vm::sendUpgrade,
+        deleting = deleting, onDeleteAccount = vm::deleteAccount,
     )
 }
 
@@ -79,6 +87,8 @@ fun ProfileSection(
     onSavePassword: () -> Unit,
     onUpgradeEmail: (String) -> Unit,
     onSendUpgrade: () -> Unit,
+    deleting: DeleteAccountState = DeleteAccountState(),
+    onDeleteAccount: () -> Unit = {},
 ) {
     Column(
         Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -105,6 +115,38 @@ fun ProfileSection(
                 BusyButton(stringResource(R.string.savePassword), password.saving, onSavePassword)
             }
         }
+
+        DeleteAccount(deleting, onDeleteAccount)
+    }
+}
+
+/** Google Play requires account deletion in the app. Asks once more before anything is removed. */
+@Composable
+private fun DeleteAccount(state: DeleteAccountState, onDelete: () -> Unit) {
+    var confirm by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    Section(stringResource(R.string.deleteAccount)) {
+        Text(stringResource(R.string.deleteAccountText), style = MaterialTheme.typography.bodyMedium)
+        FormMessage(state.error, null)
+        androidx.compose.material3.OutlinedButton(
+            onClick = { confirm = true }, enabled = !state.busy, modifier = Modifier.fillMaxWidth(),
+            colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+        ) {
+            if (state.busy) androidx.compose.material3.CircularProgressIndicator(Modifier.padding(end = 8.dp).size(18.dp), strokeWidth = 2.dp)
+            Text(stringResource(R.string.deleteAccount))
+        }
+    }
+    if (confirm) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirm = false },
+            text = { Text(stringResource(R.string.deleteAccountConfirm)) },
+            confirmButton = {
+                androidx.compose.material3.TextButton(
+                    onClick = { confirm = false; onDelete() },
+                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text(stringResource(R.string.deleteAccount)) }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.cancel)) } },
+        )
     }
 }
 

@@ -31,4 +31,8 @@
     <string name="editTitle">Edit ad</string>
     <string name="makeMain">Make main photo</string>
     <string name="stepOf">Step %1$d of %2$d: %3$s</string>
+    <string name="deleteAccount">Delete my account</string>
+    <string name="deleteAccountText">Your account, your ads, their photos and your saved ads will be deleted for good.</string>
+    <string name="deleteAccountConfirm">Delete your account and all your ads for good? This cannot be undone.</string>
+    <string name="accountDeleted">Your account has been deleted.</string>
 </resources>
