@@ -21,6 +21,12 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.placerambo.app.R
 import com.placerambo.app.ui.components.TabPlaceholder
+import androidx.compose.runtime.LaunchedEffect
+import com.placerambo.app.ui.account.AccountActions
+import com.placerambo.app.ui.account.AccountDestination
+import com.placerambo.app.ui.auth.AuthDestination
+import com.placerambo.app.ui.auth.AuthLinkDestination
+import com.placerambo.app.ui.favorites.FavoritesDestination
 import com.placerambo.app.ui.home.HomeActions
 import com.placerambo.app.ui.home.HomeDestination
 import com.placerambo.app.ui.listing.ListingActions
@@ -29,12 +35,25 @@ import com.placerambo.app.ui.search.SearchDestination
 import com.placerambo.app.ui.settings.SettingsScreen
 
 @Composable
-fun PlaceRamboNavHost(navController: NavHostController = rememberNavController()) {
+fun PlaceRamboNavHost(
+    navController: NavHostController = rememberNavController(),
+    pendingLink: AuthLinkRoute? = null,
+    onLinkShown: () -> Unit = {},
+) {
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
     val showBottomBar = TopLevelTab.entries.any { tab -> destination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true }
 
     val openListing: (String) -> Unit = { id -> navController.navigate(ListingRoute(id)) }
+    val signIn: () -> Unit = { navController.navigate(AuthRoute(signUp = false)) }
+    val signUp: () -> Unit = { navController.navigate(AuthRoute(signUp = true)) }
+
+    LaunchedEffect(pendingLink) {
+        pendingLink?.let {
+            navController.navigate(it) { launchSingleTop = true }
+            onLinkShown()
+        }
+    }
 
     Scaffold(
         // Screens draw their own top bars; only the bottom bar's space is taken here.
@@ -79,13 +98,31 @@ fun PlaceRamboNavHost(navController: NavHostController = rememberNavController()
                         onBack = { navController.popBackStack() },
                         onListing = openListing,
                         onCategory = { navController.navigate(SearchRoute(category = it)) },
-                        onLogin = { navController.navigateToTab(TopLevelTab.ACCOUNT) },
+                        onLogin = signIn,
                     ),
                 )
             }
             composable<PostRoute> { TabPlaceholder(R.string.postAd) }
-            composable<FavoritesRoute> { TabPlaceholder(R.string.myFavorites) }
-            composable<AccountRoute> { TabPlaceholder(R.string.account, onSettings = { navController.navigate(SettingsRoute) }) }
+            composable<FavoritesRoute> { FavoritesDestination(onListing = openListing, onSignIn = signIn, onSignUp = signUp) }
+            composable<AccountRoute> {
+                AccountDestination(
+                    AccountActions(
+                        onSignIn = signIn,
+                        onSignUp = signUp,
+                        onListing = openListing,
+                        onEdit = null, // the edit screen comes with the post wizard (phase 4)
+                        onPost = { navController.navigateToTab(TopLevelTab.POST) },
+                        onSettings = { navController.navigate(SettingsRoute) },
+                    ),
+                )
+            }
+            composable<AuthRoute> { AuthDestination(onBack = { navController.popBackStack() }, onDone = { navController.popBackStack() }) }
+            composable<AuthLinkRoute> {
+                AuthLinkDestination(
+                    onHome = { navController.navigateToTab(TopLevelTab.HOME) },
+                    onPost = { navController.navigateToTab(TopLevelTab.POST) },
+                )
+            }
             composable<SettingsRoute> { SettingsScreen(onBack = { navController.popBackStack() }) }
         }
     }
