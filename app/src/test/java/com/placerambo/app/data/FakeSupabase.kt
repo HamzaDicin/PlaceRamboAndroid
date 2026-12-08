@@ -34,7 +34,8 @@ class FakeSupabase(var body: String = "[]", var status: HttpStatusCode = HttpSta
         }
         install(Auth) { minimalConfig() }
         install(Postgrest)
-        install(Storage)
+        // Photos are small (≤ 5 MB) and sent in one request; the resumable-upload cache stays in memory.
+        install(Storage) { resumable { cache = io.github.jan.supabase.storage.resumable.MemoryResumableCache() } }
     }
 
     /** Decoded query string of the last request, e.g. "status=eq.active&order=created_at.desc". */
@@ -53,3 +54,11 @@ fun row(id: String, category: String = "cars", title: String = "Ad $id", status:
         """"seller":{"full_name":"Mukhtar Ali","created_at":"2026-03-01T09:00:00+00:00","is_verified":true}}"""
 
 fun rows(vararg r: String) = r.joinToString(",", "[", "]")
+
+fun userJson(id: String = "u1", email: String? = "awa@example.com", anonymous: Boolean = false, name: String = "Awa", newEmail: String? = null) =
+    """{"id":"$id","aud":"authenticated","role":"authenticated","email":${email?.let { "\"$it\"" } ?: "\"\""},""" +
+        """"is_anonymous":$anonymous,"created_at":"2026-03-01T09:00:00Z","app_metadata":{},"user_metadata":{"full_name":"$name"}""" +
+        (newEmail?.let { ""","new_email":"$it"""" } ?: "") + "}"
+
+fun sessionJson(user: String = userJson()) =
+    """{"access_token":"access","token_type":"bearer","expires_in":3600,"expires_at":4102444800,"refresh_token":"refresh","user":$user}"""

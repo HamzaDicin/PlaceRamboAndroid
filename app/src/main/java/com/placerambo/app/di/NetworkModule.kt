@@ -59,7 +59,8 @@ object NetworkModule {
             host = AppConfig.AUTH_HOST
         }
         install(Postgrest)
-        install(Storage)
+        // Photos are small (≤ 5 MB) and sent in one request; the resumable-upload cache stays in memory.
+        install(Storage) { resumable { cache = io.github.jan.supabase.storage.resumable.MemoryResumableCache() } }
     }
 
     @Provides @Singleton

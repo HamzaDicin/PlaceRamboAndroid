@@ -17,3 +17,33 @@ object Limits {
     const val PHOTO_MAX_BYTES = 5L * 1024 * 1024
     const val GUEST_ADS_PER_DAY = 3
 }
+
+/** Checks done before calling Supabase, with the website's rules and texts. Returns null when valid. */
+object AuthRules {
+    fun email(email: String): Problem? = when {
+        email.isBlank() -> Problem.Required
+        !Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$").matches(email.trim()) -> Problem.InvalidEmail
+        else -> null
+    }
+
+    fun password(password: String): Problem? = if (password.length < Limits.PASSWORD_MIN) Problem.PasswordTooShort else null
+
+    fun newPassword(password: String, confirm: String): Problem? =
+        password(password) ?: if (password != confirm) Problem.PasswordMismatch else null
+
+    fun name(name: String): Problem? = when {
+        name.isBlank() -> Problem.Required
+        name.trim().length > Limits.NAME_MAX -> Problem.TooLong
+        else -> null
+    }
+
+    /** Optional on sign-up; when given, the website's rule: at most 20 characters, at least 6 digits. */
+    fun phone(phone: String, required: Boolean = false): Problem? = when {
+        phone.isBlank() -> if (required) Problem.Required else null
+        phone.trim().length > Limits.PHONE_MAX -> Problem.TooLong
+        phone.count { it.isDigit() } < Limits.PHONE_MIN_DIGITS -> Problem.InvalidPhone
+        else -> null
+    }
+
+    enum class Problem { Required, InvalidEmail, PasswordTooShort, PasswordMismatch, TooLong, InvalidPhone }
+}
