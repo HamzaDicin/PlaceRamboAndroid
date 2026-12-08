@@ -26,6 +26,12 @@ data class ListingPage(val items: List<Listing>, val total: Long?)
 /** Reading ads. Every query mirrors listListings(), getListing(), countByCategory() and incrementViews() in js/data.js. */
 @Singleton
 class ListingRepository @Inject constructor(private val supabase: SupabaseClient) {
+    private val _changes = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    /** Fires after the user posted or edited an ad, so lists that show it can reload. */
+    val changes: kotlinx.coroutines.flow.SharedFlow<Unit> = _changes
+
+    fun notifyChanged() { _changes.tryEmit(Unit) }
 
     suspend fun page(query: ListingQuery, from: Long, to: Long, withCount: Boolean = false): ListingPage {
         if (query.ids != null && query.ids.isEmpty()) return ListingPage(emptyList(), 0)
