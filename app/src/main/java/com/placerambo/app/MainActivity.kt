@@ -3,6 +3,7 @@ package com.placerambo.app
 import android.content.Intent
 import android.os.Bundle
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.placerambo.app.core.AuthLinks
@@ -24,6 +25,7 @@ import dagger.hilt.android.AndroidEntryPoint
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var supabase: SupabaseClient
+    @Inject lateinit var connectivity: com.placerambo.app.core.Connectivity
 
     /** An email link waiting to be shown. */
     private var pendingLink by mutableStateOf<AuthLinkRoute?>(null)
@@ -34,9 +36,10 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) handle(intent)
         setContent {
+            val online by connectivity.online.collectAsStateWithLifecycle(initialValue = true)
             PlaceRamboTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    PlaceRamboNavHost(pendingLink = pendingLink, onLinkShown = { pendingLink = null })
+                    PlaceRamboNavHost(pendingLink = pendingLink, onLinkShown = { pendingLink = null }, online = online)
                 }
             }
         }

@@ -20,6 +20,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.placerambo.app.R
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.outlined.CloudOff
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.background
 import com.placerambo.app.ui.post.PostActions
 import com.placerambo.app.ui.post.PostDestination
 import androidx.compose.runtime.LaunchedEffect
@@ -40,6 +51,7 @@ fun PlaceRamboNavHost(
     navController: NavHostController = rememberNavController(),
     pendingLink: AuthLinkRoute? = null,
     onLinkShown: () -> Unit = {},
+    online: Boolean = true,
 ) {
     val backStack by navController.currentBackStackEntryAsState()
     val destination = backStack?.destination
@@ -60,16 +72,19 @@ fun PlaceRamboNavHost(
         // Screens draw their own top bars; only the bottom bar's space is taken here.
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
-            if (showBottomBar) {
-                NavigationBar {
-                    TopLevelTab.entries.forEach { tab ->
-                        val selected = destination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = { navController.navigateToTab(tab) },
-                            icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
-                            label = { androidx.compose.material3.Text(stringResource(tab.label)) },
-                        )
+            androidx.compose.foundation.layout.Column {
+                OfflineBanner(visible = !online, padBottom = !showBottomBar)
+                if (showBottomBar) {
+                    NavigationBar {
+                        TopLevelTab.entries.forEach { tab ->
+                            val selected = destination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true
+                            NavigationBarItem(
+                                selected = selected,
+                                onClick = { navController.navigateToTab(tab) },
+                                icon = { Icon(if (selected) tab.selectedIcon else tab.icon, contentDescription = null) },
+                                label = { androidx.compose.material3.Text(stringResource(tab.label)) },
+                            )
+                        }
                     }
                 }
             }
@@ -155,5 +170,28 @@ fun NavHostController.navigateToTab(tab: TopLevelTab) {
         popUpTo(graph.findStartDestination().id) { saveState = true }
         launchSingleTop = true
         restoreState = true
+    }
+}
+
+/** Shown above the bottom bar while there is no connection. Announced once by screen readers. */
+@Composable
+fun OfflineBanner(visible: Boolean, padBottom: Boolean) {
+    androidx.compose.animation.AnimatedVisibility(visible) {
+        androidx.compose.foundation.layout.Row(
+            Modifier
+                .fillMaxWidth()
+                .background(com.placerambo.app.ui.theme.Ink)
+                .then(if (padBottom) Modifier.navigationBarsPadding() else Modifier)
+                .padding(horizontal = 16.dp, vertical = 10.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+        ) {
+            Icon(androidx.compose.material.icons.Icons.Outlined.CloudOff, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.width(10.dp))
+            androidx.compose.material3.Text(
+                stringResource(R.string.offline_banner), color = Color.White,
+                style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            )
+        }
     }
 }
