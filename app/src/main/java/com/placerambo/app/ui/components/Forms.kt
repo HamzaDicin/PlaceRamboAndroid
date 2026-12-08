@@ -28,6 +28,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.placerambo.app.ui.theme.Green
 
 /** A labelled text field that shows its error under it and announces it to screen readers. */
@@ -46,6 +48,7 @@ fun FormField(
     onDone: (() -> Unit)? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
+    prefix: String? = null,
 ) {
     val errorText = error?.asString()
     OutlinedTextField(
@@ -57,6 +60,7 @@ fun FormField(
         supportingText = (errorText ?: hint)?.let { { Text(it) } },
         singleLine = singleLine,
         minLines = minLines,
+        prefix = prefix?.let { { Text(it) } },
         enabled = enabled,
         visualTransformation = if (password) PasswordVisualTransformation() else androidx.compose.ui.text.input.VisualTransformation.None,
         keyboardOptions = KeyboardOptions(keyboardType = if (password) KeyboardType.Password else keyboardType, imeAction = imeAction),
@@ -104,6 +108,28 @@ fun SignInPrompt(title: String, text: String, signInLabel: String, signUpLabel: 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Button(onClick = onSignIn) { Text(signInLabel) }
             OutlinedButton(onClick = onSignUp) { Text(signUpLabel) }
+        }
+    }
+}
+
+/** A read-only field that opens a list of choices (website: <select>). [options] are value → label. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+fun OptionPicker(label: String, value: String?, options: List<Pair<String, String>>, onPick: (String) -> Unit, modifier: Modifier = Modifier) {
+    var open by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    androidx.compose.material3.ExposedDropdownMenuBox(expanded = open, onExpandedChange = { open = it }, modifier = modifier) {
+        androidx.compose.material3.OutlinedTextField(
+            value = options.firstOrNull { it.first == value }?.second.orEmpty(),
+            onValueChange = {},
+            readOnly = true,
+            label = { Text(label) },
+            trailingIcon = { androidx.compose.material3.ExposedDropdownMenuDefaults.TrailingIcon(expanded = open) },
+            modifier = Modifier.fillMaxWidth().menuAnchor(androidx.compose.material3.ExposedDropdownMenuAnchorType.PrimaryNotEditable),
+        )
+        androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }, modifier = Modifier.exposedDropdownSize()) {
+            options.forEach { (v, l) ->
+                androidx.compose.material3.DropdownMenuItem(text = { Text(l) }, onClick = { open = false; onPick(v) })
+            }
         }
     }
 }
