@@ -27,3 +27,16 @@ The website has no wording for these. They are in `app/src/main/res/values*/stri
 | emailInvalid | Adresse e-mail invalide. | Invalid email address. | عنوان بريد إلكتروني غير صالح. | Cinwaanka iimaylku sax maaha. |
 | tooManyEmails | Trop d'e-mails envoyés. Réessayez dans quelques minutes. | Too many emails sent. Try again in a few minutes. | تم إرسال رسائل كثيرة. أعد المحاولة بعد دقائق. | Iimayl badan ayaa la diray. Isku day dhowr daqiiqo kadib. |
 | edit | Modifier | Edit | تعديل | Wax ka beddel |
+
+## Phase 4: posting and editing
+
+| Key | fr | en | ar | so |
+|---|---|---|---|---|
+| `bannedNotice` | Votre compte est suspendu. Vous ne pouvez plus publier d'annonces. | Your account is suspended. You can no longer post ads. | تم إيقاف حسابك. لم يعد بإمكانك نشر الإعلانات. | Akoonkaaga waa la hakiyay. Mar dambe ma dhigi kartid xayeysiis. |
+| `photoError` | Impossible de lire cette photo. | This photo could not be read. | تعذّرت قراءة هذه الصورة. | Sawirkan lama akhriyi karo. |
+| `uploadingPhotos` | Envoi des photos %1$d/%2$d… | Uploading photos %1$d/%2$d… | جارٍ رفع الصور %1$d/%2$d… | Sawirada ayaa la dirayaa %1$d/%2$d… |
+| `takePhoto` | Prendre une photo | Take a photo | التقاط صورة | Sawir qaad |
+| `choosePhotos` | Galerie | Gallery | المعرض | Kaydka sawirada |
+| `editTitle` | Modifier l'annonce | Edit ad | تعديل الإعلان | Wax ka beddel xayeysiiska |
+| `makeMain` | Mettre en photo principale | Make main photo | اجعلها الصورة الرئيسية | Ka dhig sawirka ugu weyn |
+| `stepOf` | Étape %1$d sur %2$d : %3$s | Step %1$d of %2$d: %3$s | الخطوة %1$d من %2$d: %3$s | Tallaabada %1$d ee %2$d: %3$s |

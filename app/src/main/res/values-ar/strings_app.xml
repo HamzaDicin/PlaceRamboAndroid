@@ -23,4 +23,12 @@
     <string name="emailInvalid">عنوان بريد إلكتروني غير صالح.</string>
     <string name="tooManyEmails">تم إرسال رسائل كثيرة. أعد المحاولة بعد دقائق.</string>
     <string name="edit">تعديل</string>
+    <string name="bannedNotice">تم إيقاف حسابك. لم يعد بإمكانك نشر الإعلانات.</string>
+    <string name="photoError">تعذّرت قراءة هذه الصورة.</string>
+    <string name="uploadingPhotos">جارٍ رفع الصور %1$d/%2$d…</string>
+    <string name="takePhoto">التقاط صورة</string>
+    <string name="choosePhotos">المعرض</string>
+    <string name="editTitle">تعديل الإعلان</string>
+    <string name="makeMain">اجعلها الصورة الرئيسية</string>
+    <string name="stepOf">الخطوة %1$d من %2$d: %3$s</string>
 </resources>

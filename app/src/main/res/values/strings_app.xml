@@ -24,4 +24,12 @@
     <string name="emailInvalid">Adresse e-mail invalide.</string>
     <string name="tooManyEmails">Trop d\'e-mails envoyés. Réessayez dans quelques minutes.</string>
     <string name="edit">Modifier</string>
+    <string name="bannedNotice">Votre compte est suspendu. Vous ne pouvez plus publier d\'annonces.</string>
+    <string name="photoError">Impossible de lire cette photo.</string>
+    <string name="uploadingPhotos">Envoi des photos %1$d/%2$d…</string>
+    <string name="takePhoto">Prendre une photo</string>
+    <string name="choosePhotos">Galerie</string>
+    <string name="editTitle">Modifier l\'annonce</string>
+    <string name="makeMain">Mettre en photo principale</string>
+    <string name="stepOf">Étape %1$d sur %2$d : %3$s</string>
 </resources>

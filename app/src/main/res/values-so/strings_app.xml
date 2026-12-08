@@ -23,4 +23,12 @@
     <string name="emailInvalid">Cinwaanka iimaylku sax maaha.</string>
     <string name="tooManyEmails">Iimayl badan ayaa la diray. Isku day dhowr daqiiqo kadib.</string>
     <string name="edit">Wax ka beddel</string>
+    <string name="bannedNotice">Akoonkaaga waa la hakiyay. Mar dambe ma dhigi kartid xayeysiis.</string>
+    <string name="photoError">Sawirkan lama akhriyi karo.</string>
+    <string name="uploadingPhotos">Sawirada ayaa la dirayaa %1$d/%2$d…</string>
+    <string name="takePhoto">Sawir qaad</string>
+    <string name="choosePhotos">Kaydka sawirada</string>
+    <string name="editTitle">Wax ka beddel xayeysiiska</string>
+    <string name="makeMain">Ka dhig sawirka ugu weyn</string>
+    <string name="stepOf">Tallaabada %1$d ee %2$d: %3$s</string>
 </resources>

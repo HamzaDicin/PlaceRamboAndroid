@@ -23,4 +23,12 @@
     <string name="emailInvalid">Invalid email address.</string>
     <string name="tooManyEmails">Too many emails sent. Try again in a few minutes.</string>
     <string name="edit">Edit</string>
+    <string name="bannedNotice">Your account is suspended. You can no longer post ads.</string>
+    <string name="photoError">This photo could not be read.</string>
+    <string name="uploadingPhotos">Uploading photos %1$d/%2$d…</string>
+    <string name="takePhoto">Take a photo</string>
+    <string name="choosePhotos">Gallery</string>
+    <string name="editTitle">Edit ad</string>
+    <string name="makeMain">Make main photo</string>
+    <string name="stepOf">Step %1$d of %2$d: %3$s</string>
 </resources>
