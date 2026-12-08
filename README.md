@@ -12,7 +12,10 @@ It is available in French (default), English, Arabic (right to left) and Somali,
 - Coil 3 (disk cache), Paging 3, DataStore
 - minSdk 24 (Android 7.0), targetSdk 36 (Google Play's requirement for new apps), compileSdk 37.2
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised and how it maps to the website.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is organised and how it maps to the website,
+[docs/STATUS.md](docs/STATUS.md) for what is done, the manual steps and the open questions,
+[docs/TESTING.md](docs/TESTING.md) for the tests (including the live backend test), and
+[docs/migrations-proposed/](docs/migrations-proposed) for database changes waiting for approval (none applied).
 
 ## Install a test build on your phone (no Android Studio needed)
 
@@ -80,8 +83,8 @@ To sign locally instead, create a git-ignored `keystore.properties` with `storeF
 
 The app does not change the database. In the Supabase dashboard (project PlaceRambo):
 
-1. **Authentication → Sign In / Providers → Anonymous sign-ins: ON.** Needed for "Post without an account",
-   exactly as on the website.
+1. **Authentication → Sign In / Providers → Anonymous sign-ins: ON** (already on: checked 2026-12-08).
+   Needed for "Post without an account", exactly as on the website.
 2. **Authentication → URL Configuration → Redirect URLs: add `placerambo://auth-callback`.**
    Today's email templates link to the website's `confirm.html` and ignore redirect URLs, so this only matters
    if you switch the templates to `{{ .ConfirmationURL }}` later. Adding it now does no harm.
@@ -90,10 +93,13 @@ The app does not change the database. In the Supabase dashboard (project PlaceRa
 
 ## Google Play checklist
 
-- Privacy policy URL (required: the app collects personal data). The website has no privacy page yet.
+- Privacy policy URL (required: the app collects personal data). The website has no privacy page yet: a draft is in
+  [docs/PRIVACY_POLICY.md](docs/PRIVACY_POLICY.md). Once published, set the repository variable `PRIVACY_POLICY_URL`
+  (or `privacy.url` in `local.properties`) and the app shows the link in Settings.
 - Data safety form: the app collects **email address, name, phone number and photos** (provided by the user,
   linked to their account, for app functionality; ads and photos are public). Data is sent over HTTPS. Users can
   delete their ads; account deletion currently goes through support (no delete-account button in v1).
-- Account deletion: Google Play requires a way to request account deletion (in-app or a web link).
+- Account deletion: Google Play requires a way to request account deletion (in-app or a web link). The in-app
+  button needs `docs/migrations-proposed/006_delete_my_account.sql`; until then, a web page or support e-mail.
 - Content rating questionnaire, target audience, app category (Shopping), store listing in French and English,
   screenshots, 512×512 icon and 1024×500 feature graphic.

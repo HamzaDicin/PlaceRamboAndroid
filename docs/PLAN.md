@@ -43,7 +43,7 @@ Bottom bar, same as the web: Accueil · Chercher · Publier · Favoris · Compte
 | `similar(listing)` | `category = x, id <> x, status = active, limit 8` |
 | `create(data, photos)` | upload each photo to `listing-images/{uid}/{epochMs}-{rand6}.jpg` (`image/jpeg`, no upsert), public URL, then `insert(...).select().single()` |
 | `update(id, patch)` / `setStatus` | `update(patch).eq(id)` |
-| `delete(id)` | `delete().eq(id)` then remove the ad's own photos from storage (new: the web leaves them) |
+| `delete(id)` | `delete().eq(id)` then remove the ad's own photos from storage (new: the web leaves them). **Does not work yet:** storage needs a SELECT policy, see migrations-proposed/005 |
 | `mine()` | `user_id = me`, all statuses, newest first |
 | `AuthRepository` | `signInWith(Email)`, `signUpWith(Email){data: full_name, phone}`, `signInAnonymously(data: full_name, phone)`, `resetPasswordForEmail`, `updateUser(password)`, `signOut`, `verifyEmailOtp(token_hash, type)`, guest upgrade `updateUser(email, password)` |
 | `ProfileRepository` | `rpc("get_my_profile")`, `rpc("is_admin")` (only to know; no admin UI), `rpc("current_user_banned")`, `from("profiles").update(name, phone, city)` |
