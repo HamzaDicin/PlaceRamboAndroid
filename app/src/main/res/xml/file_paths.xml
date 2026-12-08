@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- camera photos for a new ad, deleted after upload -->
+    <cache-path name="camera" path="camera/" />
+</paths>
