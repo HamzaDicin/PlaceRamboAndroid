@@ -283,7 +283,9 @@ class PostViewModel @Inject constructor(
             posts.update(editId, row)
             posts.deletePhotos(uid, original - images.toSet())
             original = images
-            PostResult(editId, edited = true, waiting = false)
+            // Since migration 004 a content change sends the ad back to review: say so when it will be hidden.
+            val waiting = runCatching { listings.get(checkNotNull(editId))?.isWaitingForReview(listings.settings()) == true }.getOrDefault(false)
+            PostResult(editId, edited = true, waiting = waiting)
         } else {
             val x = posts.create(uid, row)
             val settings = runCatching { listings.settings() }.getOrNull()

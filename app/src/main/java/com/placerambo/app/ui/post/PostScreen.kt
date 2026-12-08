@@ -150,7 +150,7 @@ fun PostDestination(actions: PostActions, vm: PostViewModel = hiltViewModel()) {
     LaunchedEffect(state.result) {
         val r = state.result ?: return@LaunchedEffect
         // Website: toast, then open the new ad.
-        Toast.makeText(context, if (r.edited) saved else if (r.waiting) review else published, Toast.LENGTH_LONG).show()
+        Toast.makeText(context, if (r.waiting) review else if (r.edited) saved else published, Toast.LENGTH_LONG).show()
         vm.resultShown()
         if (r.edited) actions.onClose() else actions.onListing(r.id)
     }
