@@ -50,4 +50,10 @@ object Format {
     fun initials(name: String?): String =
         name.orEmpty().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }.take(2)
             .joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
+
+    /** Keeps numbers such as phone numbers and versions left-to-right inside Arabic text (Unicode isolate). */
+    fun ltr(text: String): String = buildString { append(LRI); append(text); append(PDI) }
+
+    private const val LRI = '\u2066'
+    private const val PDI = '\u2069'
 }

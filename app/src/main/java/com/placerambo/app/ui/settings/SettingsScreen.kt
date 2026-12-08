@@ -25,6 +25,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.placerambo.app.BuildConfig
 import com.placerambo.app.R
+import com.placerambo.app.domain.Format
 import com.placerambo.app.core.AppConfig
 import com.placerambo.app.core.AppLanguage
 import com.placerambo.app.core.LanguageManager
@@ -66,7 +67,7 @@ fun SettingsScreen(onBack: () -> Unit) {
             )
             LinkRow(stringResource(R.string.footerHow)) { uri.openUri(AppConfig.WEBSITE_URL) }
             Text(
-                stringResource(R.string.app_version, "\u2066${BuildConfig.VERSION_NAME}\u2069"), // version stays left-to-right in Arabic
+                stringResource(R.string.app_version, Format.ltr(BuildConfig.VERSION_NAME)), // version stays left-to-right in Arabic
                 Modifier.padding(16.dp),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
