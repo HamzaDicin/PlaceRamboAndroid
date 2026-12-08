@@ -47,6 +47,17 @@ class ListingRepository @Inject constructor(private val supabase: SupabaseClient
             limit(5000)
         }.decodeList<CategoryRow>().groupingBy { it.category }.eachCount()
 
+    private val viewed = java.util.Collections.synchronizedSet(mutableSetOf<String>())
+
+    /**
+     * Counts a view the first time an ad is opened while the app runs, like the website (S.viewed):
+     * coming back to the same ad does not count again.
+     */
+    suspend fun incrementViewsOnce(id: String) {
+        if (!viewed.add(id)) return
+        try { incrementViews(id) } catch (e: Exception) { viewed.remove(id); throw e }
+    }
+
     suspend fun incrementViews(id: String) {
         supabase.postgrest.rpc("increment_views", buildJsonObject { put("listing", id) })
     }
