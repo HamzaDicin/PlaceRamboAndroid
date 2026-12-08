@@ -21,3 +21,4 @@ google-services.json
 .DS_Store
 .externalNativeBuild/
 .cxx/
+dist/
