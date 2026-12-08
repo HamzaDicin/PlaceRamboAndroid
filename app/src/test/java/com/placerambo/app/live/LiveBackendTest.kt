@@ -26,6 +26,7 @@ import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.serializer.KotlinXSerializer
 import io.github.jan.supabase.storage.Storage
+import io.github.jan.supabase.storage.storage
 import io.ktor.client.engine.okhttp.OkHttp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
@@ -50,7 +51,7 @@ import java.net.URL
  * Never runs in CI: only with PR_LIVE=1 (see docs/TESTING.md).
  *
  * It signs in as a guest, posts ads titled "[TEST]" with real photos, changes and edits them,
- * checks the guest limit, then deletes every ad and photo it made, even when a step fails.
+ * checks the guest limit, then deletes every ad and photo it made and the guest user, even when a step fails.
  * Guest ads wait for review when guest approval is on, so the public does not see them.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -83,6 +84,10 @@ class LiveBackendTest {
         return PhotoProcessor(context).prepare(uri)
     }
 
+    /** File names in the user's own storage folder (read through the owner's SELECT policy). */
+    private suspend fun stored(supabase: SupabaseClient, uid: String): List<String> =
+        supabase.storage.from(com.placerambo.app.core.AppConfig.STORAGE_BUCKET).list(uid).map { it.name }
+
     @Test fun postEditAndDeleteOnTheRealBackend() = runBlocking {
         assumeTrue("set PR_LIVE=1 to run against the real backend", System.getenv("PR_LIVE") == "1")
         val supabase = client()
@@ -92,7 +97,6 @@ class LiveBackendTest {
         val posts = PostRepository(supabase)
         val made = mutableListOf<Listing>()
         var failure: Throwable? = null
-        var removed: String? = null
 
         try {
             auth.signInAsGuest("[TEST] Claude", "77000000")
@@ -140,14 +144,16 @@ class LiveBackendTest {
             // Edit: new title, no price, first photo removed and deleted from storage.
             val edited = PostDraft.from(listings.get(ad.id)!!).copy(title = "[TEST] modifiée", price = "")
             posts.update(ad.id, edited.toRow(listOf(u2)))
-            removed = u1
             posts.deletePhotos(uid, listOf(u1))
             val after = listings.get(ad.id)!!
             assertEquals("[TEST] modifiée", after.title)
             assertNull(after.price)
             assertEquals(listOf(u2), after.images)
             assertEquals("pending", after.moderation)
-            log("removed photo now answers ${status(u1)}")
+            // Migration 005: the owner can read and delete their files, so the removed photo is really gone.
+            val stored = stored(supabase, uid)
+            assertFalse("removed photo is deleted: $stored", u1.substringAfterLast('/') in stored)
+            assertTrue("kept photo is still stored: $stored", u2.substringAfterLast('/') in stored)
 
             // Favorites: on and off again.
             val favs = FavoriteRepository(supabase, session)
@@ -169,11 +175,14 @@ class LiveBackendTest {
         val left = if (uid == null) emptyList() else
             runCatching { listings.page(ListingQuery(userId = uid, anyStatus = true), 0, 50).items }.getOrDefault(emptyList())
         log("ads left for $uid: ${left.size}")
-        // Storage refuses deletes without a SELECT policy (docs/migrations-proposed/005): list what stays.
-        val photos = made.flatMap { it.images }.distinct() + listOfNotNull(removed)
-        photos.forEach { if (status(it) == 200) log("photo still stored: $it") }
-        runCatching { supabase.auth.signOut() }
+        val photosLeft = if (uid == null) emptyList() else runCatching { stored(supabase, uid) }.getOrDefault(emptyList())
+        log("photos left: $photosLeft")
+        // Then the guest user itself (delete_my_account(), migration 006), so nothing of the test stays.
+        val userGone = uid != null && runCatching { auth.deleteAccount() }
+            .onFailure { log("could not delete the test user $uid: $it") }.isSuccess
         failure?.let { throw it }
         assertTrue("every [TEST] ad is deleted", left.isEmpty())
+        assertTrue("every [TEST] photo is deleted: $photosLeft", photosLeft.isEmpty())
+        assertTrue("the test user is deleted", userGone)
     }
 }
