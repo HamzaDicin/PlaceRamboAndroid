@@ -35,7 +35,14 @@ jobs:
         run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
       - name: Lint, unit tests and debug build
-        run: ./gradlew lint testDebugUnitTest assembleDebug --stacktrace
+        # Maven Central sometimes answers 429 (too many requests) to shared runners: try again, up to 3 times.
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew lint testDebugUnitTest assembleDebug --stacktrace && exit 0
+            echo "Attempt $attempt failed; retrying in $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
+          exit 1
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
