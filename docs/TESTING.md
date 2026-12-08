@@ -37,10 +37,8 @@ Every step passed after migrations 004, 005 and 006 were applied: the removed ph
 the test deletes its ads, its photos and its own guest user (`delete_my_account()`). A read-only SQL check afterwards
 found no test user, ad or photo left.
 
-The two earlier runs (before 005 and 006) left the following in the project. Remove them by hand in the Supabase dashboard:
+The two earlier runs (before 005 and 006) left 2 anonymous users and 4 photos. The users were deleted on 2026-12-08.
+Supabase refuses to delete storage files with SQL, so the photos must be removed in the dashboard:
+Storage → `listing-images` → the folders `195ecd01-7fc4-4101-a966-d6fae6535ab5/` and `55728867-865d-4695-b900-5d5d71f856bf/`.
 
-- Storage → `listing-images`, the folders `195ecd01-7fc4-4101-a966-d6fae6535ab5/` and `55728867-865d-4695-b900-5d5d71f856bf/`
-  (4 test photos).
-- Authentication → Users: the 2 anonymous users with those same ids. Deleting them also deletes their profile rows.
-
-Each future run leaves one anonymous user, and two photos until migration 005 is applied.
+A run now leaves nothing behind.

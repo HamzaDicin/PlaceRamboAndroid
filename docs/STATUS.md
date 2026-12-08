@@ -33,7 +33,7 @@ Each file in `docs/migrations-proposed/` explains why it is needed, what it chan
 ## Manual steps for you
 1. Supabase: anonymous sign-ins are already ON (the live test used them). Add the redirect URL
    `placerambo://auth-callback`. This is optional; see the README.
-2. Delete the live-test leftovers listed in `TESTING.md`.
+2. Delete the 4 leftover test photos listed in `TESTING.md` (Storage, dashboard only).
 3. Signing: create the upload keystore and add the 4 GitHub Secrets (README, "Release build").
 4. Publish a privacy policy (draft in `PRIVACY_POLICY.md`), then set the `PRIVACY_POLICY_URL` repository variable.
 5. Google Play Console:
