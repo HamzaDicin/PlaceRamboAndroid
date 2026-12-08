@@ -1,0 +1,9 @@
+# Copy this file to local.properties (it is git-ignored) and adjust if needed.
+# Android Studio writes sdk.dir for you.
+sdk.dir=/path/to/Android/sdk
+
+# Supabase project used by the website (https://placerambo.vercel.app).
+# The publishable key is meant to be public: Row Level Security protects the data.
+# NEVER put the service-role / secret key here or anywhere in the app.
+supabase.url=https://malgrlctdhqksaineooq.supabase.co
+supabase.publishableKey=sb_publishable_xyGgznUoSkdZrCI9dz-aIA_hnZDXzIj
