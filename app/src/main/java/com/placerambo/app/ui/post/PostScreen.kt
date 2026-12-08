@@ -281,9 +281,10 @@ private fun StepButtons(state: PostUiState, onBack: () -> Unit, onNext: () -> Un
             // While saving, the progress text gets the whole width.
             val showPrev = state.draft.step > state.firstStep && state.saving == null
             if (showPrev) {
-                OutlinedButton(onClick = onBack, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.prev)) }
+                // Back keeps its natural width (never cut, even with large text); Next takes the rest.
+                OutlinedButton(onClick = onBack) { Text(stringResource(R.string.prev), maxLines = 1, softWrap = false) }
             }
-            Button(onClick = onNext, enabled = state.saving == null && state.preparing == 0, modifier = Modifier.weight(if (showPrev) 1.6f else 1f)) {
+            Button(onClick = onNext, enabled = state.saving == null && state.preparing == 0, modifier = Modifier.weight(1f)) {
                 if (state.saving != null) {
                     CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = LocalContentColor.current)
                     Spacer(Modifier.width(10.dp))

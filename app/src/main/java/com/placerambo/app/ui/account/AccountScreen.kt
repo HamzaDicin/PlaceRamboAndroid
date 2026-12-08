@@ -165,10 +165,17 @@ private fun Header(user: AppUser, onSignOut: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
-        OutlinedButton(onClick = onSignOut, contentPadding = PaddingValues(horizontal = 12.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(R.string.logout))
+        // With large text the label would squeeze the name: keep the icon, with the label read aloud.
+        if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.3f) {
+            androidx.compose.material3.IconButton(onClick = onSignOut) {
+                Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = stringResource(R.string.logout))
+            }
+        } else {
+            OutlinedButton(onClick = onSignOut, contentPadding = PaddingValues(horizontal = 12.dp)) {
+                Icon(Icons.AutoMirrored.Outlined.Logout, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.logout), maxLines = 1)
+            }
         }
     }
 }
