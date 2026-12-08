@@ -1,6 +1,7 @@
 package com.placerambo.app.core
 
 import android.net.Uri
+import androidx.core.net.toUri
 import com.placerambo.app.ui.navigation.AuthLinkRoute
 
 /**
@@ -21,7 +22,7 @@ object AuthLinks {
     fun route(uri: Uri?): AuthLinkRoute? {
         if (!isAuthLink(uri)) return null
         uri!!
-        val fragment = uri.fragment?.let { Uri.parse("x:/?$it") }
+        val fragment = uri.fragment?.let { "x:/?$it".toUri() }
         fun param(name: String) = uri.getQueryParameter(name) ?: fragment?.getQueryParameter(name)
         val type = param("type") ?: "email"
         if (param("error") != null || param("error_code") != null) return AuthLinkRoute(tokenHash = "", type = type)
