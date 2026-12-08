@@ -51,6 +51,7 @@ class AccountViewModel @Inject constructor(
                 if (s is AuthState.SignedIn) loadAds() else _ads.value = MyAdsState(loading = false)
             }
         }
+        viewModelScope.launch { listings.changes.collect { loadAds() } }
     }
 
     fun loadAds() {

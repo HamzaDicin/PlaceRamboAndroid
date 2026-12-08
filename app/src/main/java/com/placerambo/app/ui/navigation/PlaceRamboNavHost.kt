@@ -20,7 +20,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.placerambo.app.R
-import com.placerambo.app.ui.components.TabPlaceholder
+import com.placerambo.app.ui.post.PostActions
+import com.placerambo.app.ui.post.PostDestination
 import androidx.compose.runtime.LaunchedEffect
 import com.placerambo.app.ui.account.AccountActions
 import com.placerambo.app.ui.account.AccountDestination
@@ -102,7 +103,28 @@ fun PlaceRamboNavHost(
                     ),
                 )
             }
-            composable<PostRoute> { TabPlaceholder(R.string.postAd) }
+            composable<PostRoute> {
+                PostDestination(
+                    PostActions(
+                        onListing = openListing,
+                        onClose = { navController.navigateToTab(TopLevelTab.HOME) },
+                        onSignIn = signIn,
+                        onSignUp = signUp,
+                        onSettings = { navController.navigate(SettingsRoute) },
+                    ),
+                )
+            }
+            composable<EditListingRoute> {
+                PostDestination(
+                    PostActions(
+                        onListing = openListing,
+                        onClose = { navController.popBackStack() },
+                        onSignIn = signIn,
+                        onSignUp = signUp,
+                        onSettings = { navController.navigate(SettingsRoute) },
+                    ),
+                )
+            }
             composable<FavoritesRoute> { FavoritesDestination(onListing = openListing, onSignIn = signIn, onSignUp = signUp) }
             composable<AccountRoute> {
                 AccountDestination(
@@ -110,7 +132,7 @@ fun PlaceRamboNavHost(
                         onSignIn = signIn,
                         onSignUp = signUp,
                         onListing = openListing,
-                        onEdit = null, // the edit screen comes with the post wizard (phase 4)
+                        onEdit = { id -> navController.navigate(EditListingRoute(id)) },
                         onPost = { navController.navigateToTab(TopLevelTab.POST) },
                         onSettings = { navController.navigate(SettingsRoute) },
                     ),
