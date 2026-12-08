@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings">الإعدادات</string>
+    <string name="about">حول التطبيق</string>
+    <string name="app_version">الإصدار %1$s</string>
+    <string name="privacy_policy">سياسة الخصوصية</string>
+</resources>
