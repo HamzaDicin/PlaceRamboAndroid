@@ -27,6 +27,7 @@ class ListingViewModelTest {
     @get:Rule val main = MainDispatcherRule()
     private val fake = FakeSupabase()
     private val listings = ListingRepository(fake.client)
+    private val session = SessionRepository(fake.client)
 
     init {
         fake.responder = { path, q ->
@@ -42,7 +43,7 @@ class ListingViewModelTest {
     }
 
     private fun vm(id: String = "ad1") = ListingViewModel(
-        listings, FavoriteRepository(fake.client), ReportRepository(fake.client), SessionRepository(fake.client),
+        listings, FavoriteRepository(fake.client, session), ReportRepository(fake.client), session,
         SavedStateHandle(mapOf("id" to id)),
     )
 

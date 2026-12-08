@@ -4,6 +4,10 @@ import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import io.github.jan.supabase.postgrest.query.Order
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,10 +19,16 @@ import javax.inject.Singleton
 
 /** Favorites of the signed-in user (website: favorites() / toggleFavorite() in js/data.js). */
 @Singleton
-class FavoriteRepository @Inject constructor(private val supabase: SupabaseClient) {
+class FavoriteRepository @Inject constructor(private val supabase: SupabaseClient, session: SessionRepository) {
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val _ids = MutableStateFlow<List<String>>(emptyList())
     /** Listing ids, newest favorite first. */
     val ids: StateFlow<List<String>> = _ids.asStateFlow()
+
+    init {
+        // Load the favorites of whoever signs in; forget them on sign-out.
+        scope.launch { session.userId.collect { runCatching { refresh(it) } } }
+    }
 
     suspend fun refresh(userId: String?) {
         if (userId == null) { _ids.value = emptyList(); return }

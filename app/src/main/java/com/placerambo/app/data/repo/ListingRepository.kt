@@ -5,7 +5,9 @@ import androidx.paging.PagingState
 import com.placerambo.app.data.model.Listing
 import com.placerambo.app.data.model.PlatformSettings
 import com.placerambo.app.domain.ListingQuery
+import com.placerambo.app.core.AppConfig
 import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.storage.storage
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.postgrest
 import io.github.jan.supabase.postgrest.query.Columns
@@ -69,11 +71,45 @@ class ListingRepository @Inject constructor(private val supabase: SupabaseClient
     fun pagingSource(query: ListingQuery, onTotal: (Long?) -> Unit = {}): PagingSource<Int, Listing> =
         ListingPagingSource(this, query, onTotal)
 
+    /** The user's own ads, every status, newest first (website: listListings({ userId, status: "any" })). */
+    suspend fun mine(userId: String): List<Listing> =
+        page(ListingQuery(userId = userId, anyStatus = true), 0, MINE_MAX - 1).items
+
+    /** active, sold or paused. RLS lets only the owner (or an admin) change it. */
+    suspend fun setStatus(id: String, status: String) {
+        require(status in OWNER_STATUSES)
+        supabase.from(TABLE).update(StatusPatch(status)) { filter { eq("id", id) } }
+    }
+
+    /**
+     * Deletes the ad, then its photos from storage (the website leaves them behind).
+     * Only photos in the owner's own folder are removed; a failure there does not undo the delete.
+     */
+    suspend fun delete(x: Listing) {
+        supabase.from(TABLE).delete { filter { eq("id", x.id) } }
+        val paths = x.images.mapNotNull { storagePath(it, x.userId) }
+        if (paths.isNotEmpty()) {
+            try { supabase.storage.from(AppConfig.STORAGE_BUCKET).delete(paths) } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+            }
+        }
+    }
+
     @Serializable private data class CategoryRow(val category: String)
+    @Serializable private data class StatusPatch(val status: String)
 
     companion object {
         const val TABLE = "listings"
         const val PAGE_SIZE = 20
+        const val MINE_MAX = 500L
+        val OWNER_STATUSES = setOf("active", "sold", "paused")
+
+        /** ".../storage/v1/object/public/listing-images/{uid}/{file}" → "{uid}/{file}", only inside the owner's folder. */
+        fun storagePath(url: String, ownerId: String): String? {
+            val marker = "/object/public/${AppConfig.STORAGE_BUCKET}/"
+            val path = url.substringAfter(marker, "").substringBefore('?')
+            return path.takeIf { it.startsWith("$ownerId/") && !it.contains("..") }
+        }
     }
 }
 
