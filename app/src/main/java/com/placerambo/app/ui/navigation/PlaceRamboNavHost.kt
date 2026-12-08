@@ -1,5 +1,7 @@
 package com.placerambo.app.ui.navigation
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -19,6 +21,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.placerambo.app.R
 import com.placerambo.app.ui.components.TabPlaceholder
+import com.placerambo.app.ui.home.HomeActions
+import com.placerambo.app.ui.home.HomeDestination
+import com.placerambo.app.ui.listing.ListingActions
+import com.placerambo.app.ui.listing.ListingDestination
+import com.placerambo.app.ui.search.SearchDestination
 import com.placerambo.app.ui.settings.SettingsScreen
 
 @Composable
@@ -27,7 +34,11 @@ fun PlaceRamboNavHost(navController: NavHostController = rememberNavController()
     val destination = backStack?.destination
     val showBottomBar = TopLevelTab.entries.any { tab -> destination?.hierarchy?.any { it.hasRoute(tab.route::class) } == true }
 
+    val openListing: (String) -> Unit = { id -> navController.navigate(ListingRoute(id)) }
+
     Scaffold(
+        // Screens draw their own top bars; only the bottom bar's space is taken here.
+        contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar {
@@ -47,10 +58,31 @@ fun PlaceRamboNavHost(navController: NavHostController = rememberNavController()
         NavHost(
             navController = navController,
             startDestination = HomeRoute,
-            modifier = Modifier.padding(padding),
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
         ) {
-            composable<HomeRoute> { TabPlaceholder(R.string.home, onSettings = { navController.navigate(SettingsRoute) }) }
-            composable<SearchRoute> { TabPlaceholder(R.string.search) }
+            composable<HomeRoute> {
+                HomeDestination(
+                    HomeActions(
+                        onSearch = { q, category -> navController.navigate(SearchRoute(q = q?.takeIf { it.isNotBlank() }, category = category)) },
+                        onListing = openListing,
+                        onPost = { navController.navigateToTab(TopLevelTab.POST) },
+                        onSettings = { navController.navigate(SettingsRoute) },
+                    ),
+                )
+            }
+            composable<SearchRoute> {
+                SearchDestination(onListing = openListing, onPost = { navController.navigateToTab(TopLevelTab.POST) })
+            }
+            composable<ListingRoute> {
+                ListingDestination(
+                    ListingActions(
+                        onBack = { navController.popBackStack() },
+                        onListing = openListing,
+                        onCategory = { navController.navigate(SearchRoute(category = it)) },
+                        onLogin = { navController.navigateToTab(TopLevelTab.ACCOUNT) },
+                    ),
+                )
+            }
             composable<PostRoute> { TabPlaceholder(R.string.postAd) }
             composable<FavoritesRoute> { TabPlaceholder(R.string.myFavorites) }
             composable<AccountRoute> { TabPlaceholder(R.string.account, onSettings = { navController.navigate(SettingsRoute) }) }
