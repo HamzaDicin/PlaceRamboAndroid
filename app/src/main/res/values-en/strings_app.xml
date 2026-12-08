@@ -12,4 +12,15 @@
     <string name="fav_remove">Remove from saved</string>
     <string name="clear_search">Clear</string>
     <string name="open_photo">Enlarge photo</string>
+    <string name="statusPaused">Paused</string>
+    <string name="pauseAd">Pause</string>
+    <string name="resumeAd">Resume</string>
+    <string name="upgradeTitle">Keep your ads with an account</string>
+    <string name="upgradeText">Add your email: your ads stay the same. Confirm the email we send you, then come back here to choose a password.</string>
+    <string name="upgradeSend">Send the confirmation link</string>
+    <string name="pendingEmail">Confirmation sent to %1$s. Open the email to finish.</string>
+    <string name="emailTaken">An account already uses this email.</string>
+    <string name="emailInvalid">Invalid email address.</string>
+    <string name="tooManyEmails">Too many emails sent. Try again in a few minutes.</string>
+    <string name="edit">Edit</string>
 </resources>

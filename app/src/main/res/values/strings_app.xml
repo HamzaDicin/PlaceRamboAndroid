@@ -13,4 +13,15 @@
     <string name="fav_remove">Retirer des favoris</string>
     <string name="clear_search">Effacer</string>
     <string name="open_photo">Agrandir la photo</string>
+    <string name="statusPaused">En pause</string>
+    <string name="pauseAd">Mettre en pause</string>
+    <string name="resumeAd">Reprendre</string>
+    <string name="upgradeTitle">Gardez vos annonces avec un compte</string>
+    <string name="upgradeText">Ajoutez votre e-mail : vos annonces restent les mêmes. Confirmez l\'e-mail reçu, puis revenez ici choisir un mot de passe.</string>
+    <string name="upgradeSend">Envoyer le lien de confirmation</string>
+    <string name="pendingEmail">Confirmation envoyée à %1$s. Ouvrez l\'e-mail pour terminer.</string>
+    <string name="emailTaken">Un compte existe déjà avec cet e-mail.</string>
+    <string name="emailInvalid">Adresse e-mail invalide.</string>
+    <string name="tooManyEmails">Trop d\'e-mails envoyés. Réessayez dans quelques minutes.</string>
+    <string name="edit">Modifier</string>
 </resources>

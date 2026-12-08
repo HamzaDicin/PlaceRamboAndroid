@@ -12,4 +12,15 @@
     <string name="fav_remove">Ka saar kaydka</string>
     <string name="clear_search">Tirtir</string>
     <string name="open_photo">Weyneey sawirka</string>
+    <string name="statusPaused">La hakiyay</string>
+    <string name="pauseAd">Hakii</string>
+    <string name="resumeAd">Sii wad</string>
+    <string name="upgradeTitle">Ku hay xayeysiisyadaada akoon</string>
+    <string name="upgradeText">Ku dar iimaylkaaga: xayeysiisyadaadu waa sidooda. Xaqiiji iimaylka aan kuu dirno, kadibna halkan ku soo laabo si aad u doorato erey sir ah.</string>
+    <string name="upgradeSend">Dir xiriirka xaqiijinta</string>
+    <string name="pendingEmail">Xaqiijin ayaa loo diray %1$s. Fur iimaylka si aad u dhammaystirto.</string>
+    <string name="emailTaken">Akoon ayaa horey u isticmaalaya iimaylkan.</string>
+    <string name="emailInvalid">Cinwaanka iimaylku sax maaha.</string>
+    <string name="tooManyEmails">Iimayl badan ayaa la diray. Isku day dhowr daqiiqo kadib.</string>
+    <string name="edit">Wax ka beddel</string>
 </resources>

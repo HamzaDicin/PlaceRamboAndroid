@@ -12,4 +12,15 @@
     <string name="fav_remove">إزالة من المفضلة</string>
     <string name="clear_search">مسح</string>
     <string name="open_photo">تكبير الصورة</string>
+    <string name="statusPaused">متوقف مؤقتًا</string>
+    <string name="pauseAd">إيقاف مؤقت</string>
+    <string name="resumeAd">استئناف</string>
+    <string name="upgradeTitle">احتفظ بإعلاناتك بحساب</string>
+    <string name="upgradeText">أضف بريدك الإلكتروني: تبقى إعلاناتك كما هي. أكّد الرسالة التي نرسلها إليك، ثم عُد إلى هنا لاختيار كلمة مرور.</string>
+    <string name="upgradeSend">أرسل رابط التأكيد</string>
+    <string name="pendingEmail">أُرسل التأكيد إلى %1$s. افتح الرسالة للإكمال.</string>
+    <string name="emailTaken">يوجد حساب بهذا البريد الإلكتروني بالفعل.</string>
+    <string name="emailInvalid">عنوان بريد إلكتروني غير صالح.</string>
+    <string name="tooManyEmails">تم إرسال رسائل كثيرة. أعد المحاولة بعد دقائق.</string>
+    <string name="edit">تعديل</string>
 </resources>

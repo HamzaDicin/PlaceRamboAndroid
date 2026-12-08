@@ -16,3 +16,14 @@ The website has no wording for these. They are in `app/src/main/res/values*/stri
 | fav_remove | Retirer des favoris | Remove from saved | إزالة من المفضلة | Ka saar kaydka |
 | clear_search | Effacer | Clear | مسح | Tirtir |
 | open_photo | Agrandir la photo | Enlarge photo | تكبير الصورة | Weyneey sawirka |
+| statusPaused | En pause | Paused | متوقف مؤقتًا | La hakiyay |
+| pauseAd | Mettre en pause | Pause | إيقاف مؤقت | Hakii |
+| resumeAd | Reprendre | Resume | استئناف | Sii wad |
+| upgradeTitle | Gardez vos annonces avec un compte | Keep your ads with an account | احتفظ بإعلاناتك بحساب | Ku hay xayeysiisyadaada akoon |
+| upgradeText | Ajoutez votre e-mail : vos annonces restent les mêmes. Confirmez l'e-mail reçu, puis revenez ici choisir un mot de passe. | Add your email: your ads stay the same. Confirm the email we send you, then come back here to choose a password. | أضف بريدك الإلكتروني: تبقى إعلاناتك كما هي. أكّد الرسالة التي نرسلها إليك، ثم عُد إلى هنا لاختيار كلمة مرور. | Ku dar iimaylkaaga: xayeysiisyadaadu waa sidooda. Xaqiiji iimaylka aan kuu dirno, kadibna halkan ku soo laabo si aad u doorato erey sir ah. |
+| upgradeSend | Envoyer le lien de confirmation | Send the confirmation link | أرسل رابط التأكيد | Dir xiriirka xaqiijinta |
+| pendingEmail | Confirmation envoyée à %1$s. Ouvrez l'e-mail pour terminer. | Confirmation sent to %1$s. Open the email to finish. | أُرسل التأكيد إلى %1$s. افتح الرسالة للإكمال. | Xaqiijin ayaa loo diray %1$s. Fur iimaylka si aad u dhammaystirto. |
+| emailTaken | Un compte existe déjà avec cet e-mail. | An account already uses this email. | يوجد حساب بهذا البريد الإلكتروني بالفعل. | Akoon ayaa horey u isticmaalaya iimaylkan. |
+| emailInvalid | Adresse e-mail invalide. | Invalid email address. | عنوان بريد إلكتروني غير صالح. | Cinwaanka iimaylku sax maaha. |
+| tooManyEmails | Trop d'e-mails envoyés. Réessayez dans quelques minutes. | Too many emails sent. Try again in a few minutes. | تم إرسال رسائل كثيرة. أعد المحاولة بعد دقائق. | Iimayl badan ayaa la diray. Isku day dhowr daqiiqo kadib. |
+| edit | Modifier | Edit | تعديل | Wax ka beddel |
