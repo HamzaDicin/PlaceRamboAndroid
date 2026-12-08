@@ -1,6 +1,15 @@
 package com.placerambo.app
 
+import android.content.Intent
 import android.os.Bundle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import com.placerambo.app.core.AuthLinks
+import com.placerambo.app.ui.navigation.AuthLinkRoute
+import io.github.jan.supabase.SupabaseClient
+import io.github.jan.supabase.auth.handleDeeplinks
+import javax.inject.Inject
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -14,16 +23,35 @@ import dagger.hilt.android.AndroidEntryPoint
 /** Single activity. AppCompatActivity so the per-app language works on every Android version. */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    @Inject lateinit var supabase: SupabaseClient
+
+    /** An email link waiting to be shown. */
+    private var pendingLink by mutableStateOf<AuthLinkRoute?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        if (savedInstanceState == null) handle(intent)
         setContent {
             PlaceRamboTheme {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    PlaceRamboNavHost()
+                    PlaceRamboNavHost(pendingLink = pendingLink, onLinkShown = { pendingLink = null })
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    private fun handle(intent: Intent?) {
+        val uri = intent?.data ?: return
+        if (!AuthLinks.isAuthLink(uri)) return
+        val route = AuthLinks.route(uri)
+        // Links with tokens in the address (older Supabase links) are read by supabase-kt itself.
+        if (route == null) supabase.handleDeeplinks(intent) else pendingLink = route
     }
 }
